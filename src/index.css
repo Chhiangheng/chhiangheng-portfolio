@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #05070a;
+  --color-ink: #e8eaed;
+  --color-muted: #8b92a5;
+  --color-faint: #4b5263;
+  --color-line: rgba(255, 255, 255, 0.08);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #05070a;
+  color: #e8eaed;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background-color: #05070a;
+  color: #e8eaed;
+  overflow-x: hidden;
+}
+
+.glass {
+  background: hsla(0, 0%, 100%, 0.035);
+  border: 1px solid hsla(0, 0%, 100%, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-hover {
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+
+.glass-hover:hover {
+  border-color: hsla(0, 0%, 100%, 0.2);
+  transform: translateY(-2px);
+  background: hsla(0, 0%, 100%, 0.055);
+}
+
+.eyebrow::before {
+  content: "> ";
+  color: #5eead4;
+}
+
+.text-gradient {
+  color: #ffffff;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulseSoft {
+  animation: pulseSoft 3s ease-in-out infinite;
+}
+
+/* Custom modern developer scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232a36;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
